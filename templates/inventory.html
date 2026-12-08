@@ -1,0 +1,44 @@
+<section id="inventory" class="inventory" aria-labelledby="inventory-title">
+        <header class="page-heading">
+          <div><h1 id="inventory-title" tabindex="-1">Inventory</h1><p>See what’s on the shelf and what needs a reorder.</p></div>
+          <button type="button" id="load-sample" class="button secondary">Reload sample</button>
+        </header>
+        <div class="stats" aria-label="Inventory summary">
+          <div class="stat"><strong id="stat-products">0</strong><span>Products</span></div>
+          <div class="stat"><strong id="stat-reorder">0</strong><span>Needs reorder</span></div>
+          <div class="stat"><strong id="stat-out">0</strong><span>Out of stock</span></div>
+          <div class="stat"><strong id="stat-deliveries">0</strong><span>Deliveries logged</span></div>
+        </div>
+        <div class="panel stock-panel">
+        <div class="inventory-controls">
+          <div class="inventory-tools">
+            <div class="search-field"><span aria-hidden="true" class="search-icon"></span><label class="sr-only" for="search">Search products</label><input type="search" id="search" placeholder="Search product or SKU"></div>
+            <div class="panel-actions"><button id="import-csv" class="button primary" type="button">Import CSV</button><button id="export-csv" class="button secondary" type="button" disabled>Export CSV</button></div>
+            <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+          </div>
+          <div id="stock-filters" class="stock-filters" role="group" aria-label="Filter stock status">
+            <button type="button" data-filter="all" aria-pressed="true">All stock</button>
+            <button type="button" data-filter="reorder" aria-pressed="false">Needs reorder</button>
+            <button type="button" data-filter="out" aria-pressed="false">Out of stock</button>
+            <button type="button" data-filter="stocked" aria-pressed="false">In stock</button>
+          </div>
+        </div>
+        <div class="inventory-feedback"><div id="inventory-notice" class="notice" role="status" aria-live="polite" hidden></div><a href="restock-email.html" id="go-to-draft" class="text-button" hidden>Go to draft →</a></div>
+        <div id="inventory-error" class="notice danger" role="alert" hidden></div>
+        <div id="empty-inventory" class="empty">
+          <strong>Your stock list starts here.</strong>
+          <p>Load the sample to follow the walkthrough, or import a CSV with SKU, name, category, quantity, and reorder point.</p>
+        </div>
+        <div id="table-wrap" class="table-wrap" hidden>
+          <table><caption class="sr-only">Current inventory and reorder status</caption><thead><tr><th scope="col">Product</th><th scope="col" class="quantity">On hand</th><th scope="col" class="quantity">Reorder at</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Record delivery</span></th></tr></thead><tbody id="product-rows"></tbody></table>
+        </div>
+        <div id="no-results" class="empty" hidden><strong>No matching products.</strong><p>Try clearing your search or picking another stock filter.</p></div>
+        <footer class="inventory-footer"><span id="inventory-count">0 products</span><button id="sample-csv" type="button" class="text-button">Sample CSV ↓</button><span id="storage-status">Saved in this browser</span></footer>
+        <details id="delivery-log" class="delivery-log" hidden>
+          <summary><span>Delivery history</span><small id="delivery-log-count"></small></summary>
+          <ol id="delivery-log-list"></ol>
+          <button id="undo-delivery" class="text-button" type="button">Undo latest delivery</button>
+        </details>
+        <div id="backup-controls" class="backup-controls" hidden><button id="save-backup" type="button" class="text-button">Back up to Supabase</button><button id="restore-backup" type="button" class="text-button">Restore Supabase backup</button></div>
+        </div>
+      </section>

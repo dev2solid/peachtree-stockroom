@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on small business AI starter kit for inventory and customer outreach.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>{{title}} · Peachtree Stockroom</title>
+  <link rel="icon" href="public/assets/shop-mark.png" type="image/png">
+  <link rel="stylesheet" href="public/styles.css">
+  <script src="public/inventory.js" defer></script>
+  <script src="public/resources.js" defer></script>
+  <script src="public/audit.js" defer></script>
+  <script src="public/app.js" defer></script>
+</head>
+<body data-page="{{page}}">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="app-shell">
+    <header class="sidebar">
+      <a class="brand" href="index.html" aria-label="Peachtree Stockroom home">
+        <span class="brand-mark"><img src="public/assets/shop-mark.png" alt="" width="42" height="42"></span>
+        <span><strong>Peachtree</strong><small>Stockroom</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+{{navigation}}
+      </nav>
+      <div class="sidebar-foot"><span class="shop-location">Atlanta, Georgia</span><strong>Fictional shop demo</strong></div>
+    </header>
+    <main id="main" class="main-shell" tabindex="-1">
+      <p id="local-file-note" class="notice file-note" hidden>Run open-peachtree.cmd or node server.mjs from the project folder so saved inventory follows you between pages.</p>
+      <div class="workspace">
+{{content}}
+      </div>
+      <footer class="site-footer">Personal portfolio project · Fictional shop and data</footer>
+    </main>
+  </div>
+{{dialogs}}
+</body>
+</html>

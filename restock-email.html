@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on small business AI starter kit for inventory and customer outreach.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Restock email · Peachtree Stockroom</title>
+  <link rel="icon" href="public/assets/shop-mark.png" type="image/png">
+  <link rel="stylesheet" href="public/styles.css">
+  <script src="public/inventory.js" defer></script>
+  <script src="public/resources.js" defer></script>
+  <script src="public/audit.js" defer></script>
+  <script src="public/app.js" defer></script>
+</head>
+<body data-page="outreach">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="app-shell">
+    <header class="sidebar">
+      <a class="brand" href="index.html" aria-label="Peachtree Stockroom home">
+        <span class="brand-mark"><img src="public/assets/shop-mark.png" alt="" width="42" height="42"></span>
+        <span><strong>Peachtree</strong><small>Stockroom</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon grid-icon" aria-hidden="true"></span>Inventory</a>
+        <a class="nav-link" href="reorder.html"><span class="nav-icon grid-icon" aria-hidden="true"></span>Reorder list</a>
+        <a class="nav-link" href="restock-email.html" aria-current="page"><span class="nav-icon mail-icon" aria-hidden="true"></span>Restock email</a>
+        <a class="nav-link" href="workshop.html"><span class="nav-icon book-icon" aria-hidden="true"></span>Workshop</a>
+      </nav>
+      <div class="sidebar-foot"><span class="shop-location">Atlanta, Georgia</span><strong>Fictional shop demo</strong></div>
+    </header>
+    <main id="main" class="main-shell" tabindex="-1">
+      <p id="local-file-note" class="notice file-note" hidden>Run open-peachtree.cmd or node server.mjs from the project folder so saved inventory follows you between pages.</p>
+      <div class="workspace">
+        <section id="outreach" class="panel outreach" aria-labelledby="outreach-title">
+                <div class="panel-heading"><h1 class="view-title" id="outreach-title" tabindex="-1">Restock email</h1><span class="label">Draft only</span></div>
+                <p class="panel-desc" id="draft-description">Use <strong>Receive</strong> on an inventory row to start a draft for that product.</p>
+                <a href="index.html" id="draft-inventory" class="button secondary draft-inventory">Open inventory</a>
+                <form id="draft-form">
+                  <label for="draft-product">Restocked product</label><select id="draft-product" name="product" required><option value="">Log a delivery first</option></select>
+                  <div id="draft-stock-note" class="stock-note" hidden><strong id="draft-stock-title"></strong><span id="draft-stock-detail"></span></div>
+                  <label for="draft-audience">Customer group</label><select id="draft-audience" name="audience"><option id="draft-notified" value="notified">Back-in-stock subscribers</option><option value="regulars">Shop update subscribers</option></select>
+                  <label for="draft-tone">Tone</label><select id="draft-tone" name="tone"><option value="warm">Warm and neighborly</option><option value="direct">Short and direct</option></select>
+                  <button id="generate-draft" type="submit" class="button primary full" disabled>Write sample draft</button>
+                  <p id="draft-mode" class="help">Sample drafting works offline. Copy a prompt to try it in ChatGPT.</p>
+                </form>
+                <div id="draft-error" class="notice danger" role="alert" hidden></div>
+                <div id="draft-output" class="draft-output" hidden>
+                  <div class="draft-header"><strong id="draft-source">Sample draft</strong><span>Review before sharing</span></div>
+                  <p id="draft-stale" class="notice draft-stale" role="status" hidden>Draft settings changed. Generate a fresh draft to copy it.</p>
+                  <label for="draft-text" class="sr-only">Edit your email draft</label><textarea id="draft-text" rows="8" maxlength="3000"></textarea>
+                  <div class="draft-actions"><button id="copy-draft" type="button" class="button secondary">Copy draft</button><button id="copy-prompt" type="button" class="text-button">Copy ChatGPT prompt</button></div>
+                  <p id="draft-feedback" class="help" role="status" aria-live="polite" hidden></p>
+                </div>
+              </section>
+      </div>
+      <footer class="site-footer">Personal portfolio project · Fictional shop and data</footer>
+    </main>
+  </div>
+
+</body>
+</html>

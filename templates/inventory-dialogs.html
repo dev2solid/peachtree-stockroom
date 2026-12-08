@@ -1,0 +1,28 @@
+  <dialog id="delivery-dialog" aria-labelledby="delivery-title">
+    <form id="delivery-form">
+      <h2 id="delivery-title">Record a delivery</h2><p class="panel-desc" id="delivery-product"></p>
+      <div id="delivery-order-field" class="delivery-order-field" hidden>
+        <label for="delivery-order">Match to order</label>
+        <select id="delivery-order"></select>
+        <p id="delivery-order-hint" class="help"></p>
+      </div>
+      <label for="delivery-quantity">Units received</label><input id="delivery-quantity" type="number" min="1" max="99999" step="1" placeholder="e.g. 12" required>
+      <div id="delivery-preview" class="delivery-preview" aria-live="polite" hidden><span>After this delivery</span><strong id="delivery-projected-quantity"></strong><span id="delivery-projected-status" class="stock-badge"></span></div>
+      <p id="delivery-order-projection" class="help" aria-live="polite" hidden></p>
+      <p id="delivery-error" class="notice danger" role="alert" hidden></p>
+      <div class="dialog-actions"><button id="cancel-delivery" class="button secondary" type="button">Cancel</button><button id="delivery-submit" class="button primary" type="submit">Save delivery</button></div>
+    </form>
+  </dialog>
+  <dialog id="replace-dialog" aria-labelledby="replace-title">
+    <form method="dialog">
+      <h2 id="replace-title">Review inventory import</h2>
+      <p class="panel-desc" id="replace-description"></p>
+      <dl id="import-review" class="import-review" hidden>
+        <div><dt>New SKUs</dt><dd id="import-added">0</dd></div>
+        <div><dt>Changed SKUs</dt><dd id="import-changed">0</dd></div>
+        <div><dt>Removed SKUs</dt><dd id="import-removed">0</dd></div>
+      </dl>
+      <p id="import-order-warning" class="notice order-exception" role="status" hidden></p>
+      <div class="dialog-actions"><button value="cancel" class="button secondary" autofocus>Cancel</button><button id="replace-action" value="replace" class="button primary">Replace inventory</button></div>
+    </form>
+  </dialog>

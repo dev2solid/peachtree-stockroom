@@ -1,0 +1,21 @@
+<section id="workshop" class="learning" aria-labelledby="workshop-title">
+      <div class="workshop-intro"><img class="workshop-mark" src="public/assets/workshop-mark.png" alt="" width="52" height="52"><div><h1 class="view-title" id="workshop-title" tabindex="-1">Run a shop workshop</h1><p>Pick one task, practice it together, then have the owner repeat it on their own.</p></div></div>
+      <div class="resource-list">
+        <details id="audit"><summary><span>Small business AI audit</span><small>10-minute intake</small></summary>
+          <form id="audit-form" class="audit-form">
+            <div><label for="audit-task">Recurring task</label><input id="audit-task" type="text" maxlength="100" placeholder="e.g. Review stock before ordering" required></div>
+            <div class="audit-measures">
+              <div><label for="audit-before">Minutes before</label><input id="audit-before" type="number" min="0" max="1440" step="any" required></div>
+              <div><label for="audit-after">Minutes with help</label><input id="audit-after" type="number" min="0" max="1440" step="any" required></div>
+              <div><label for="audit-runs">Runs per week</label><input id="audit-runs" type="number" min="1" max="1000" step="1" required></div>
+            </div>
+            <div><label for="audit-review">What should the owner verify?</label><textarea id="audit-review" rows="2" maxlength="400" placeholder="e.g. Verify the stock count before placing an order." required></textarea></div>
+            <div class="audit-actions"><button class="button primary" type="submit">Save comparison</button><button id="audit-export" class="button secondary" type="button" disabled>Download comparison</button></div>
+            <p id="audit-result" class="notice" role="status" hidden></p>
+            <p id="audit-error" class="notice danger" role="alert" hidden></p>
+            <button class="text-button" id="download-audit" type="button">Download blank worksheet ↓</button>
+          </form>
+        </details>
+        <details><summary><span>Workshop kit</span><small>30-minute session</small></summary><ol><li><strong>5 min.</strong> Pick a task and record the current process.</li><li><strong>10 min.</strong> Import the sample, spot a stockout, and record its delivery.</li><li><strong>10 min.</strong> Draft an email. Verify item, availability, audience and tone.</li><li><strong>5 min.</strong> Ask the owner to repeat using another product and choose a follow-up.</li></ol><button class="text-button" id="download-workshop" type="button">Download facilitator guide ↓</button></details>
+      </div>
+    </section>

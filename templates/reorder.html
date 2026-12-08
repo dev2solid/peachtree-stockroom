@@ -1,0 +1,20 @@
+<section id="reorder" class="panel reorder-panel" aria-labelledby="reorder-title">
+          <div class="panel-heading"><h1 class="view-title" id="reorder-title" tabindex="-1">Reorder list</h1><button id="reorder-export" class="button secondary" type="button" disabled>Export list</button></div>
+          <p class="panel-desc">Prepare a buy list before you order. Review quantities as stock changes.</p>
+          <form id="reorder-form" class="reorder-form">
+            <div><label for="reorder-product">Product</label><select id="reorder-product" required></select></div>
+            <div><label for="reorder-units">Units to buy</label><input id="reorder-units" type="number" min="1" max="999999" step="1" placeholder="e.g. 12" required></div>
+            <button id="reorder-submit" class="button primary" type="submit">Add to list</button>
+          </form>
+          <p id="reorder-facts" class="help"></p>
+          <p id="reorder-notice" class="notice" role="status" hidden></p>
+          <p id="reorder-error" class="notice danger" role="alert" hidden></p>
+          <p id="reorder-empty" class="help">Your buy list is empty.</p>
+          <ul id="reorder-list" class="reorder-list"></ul>
+          <div class="orders-panel" aria-labelledby="orders-title">
+            <div class="panel-heading"><h2 id="orders-title" tabindex="-1">Orders</h2><span id="open-order-count" class="help"></span></div>
+            <p id="orders-empty" class="help">Mark a line as ordered after you place it with a supplier.</p>
+            <p id="order-exceptions" class="notice order-exception" role="status" hidden></p>
+            <ul id="orders-list" class="orders-list"></ul>
+          </div>
+      </section>

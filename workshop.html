@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A hands-on small business AI starter kit for inventory and customer outreach.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Workshop · Peachtree Stockroom</title>
+  <link rel="icon" href="public/assets/shop-mark.png" type="image/png">
+  <link rel="stylesheet" href="public/styles.css">
+  <script src="public/inventory.js" defer></script>
+  <script src="public/resources.js" defer></script>
+  <script src="public/audit.js" defer></script>
+  <script src="public/app.js" defer></script>
+</head>
+<body data-page="workshop">
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div class="app-shell">
+    <header class="sidebar">
+      <a class="brand" href="index.html" aria-label="Peachtree Stockroom home">
+        <span class="brand-mark"><img src="public/assets/shop-mark.png" alt="" width="42" height="42"></span>
+        <span><strong>Peachtree</strong><small>Stockroom</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon grid-icon" aria-hidden="true"></span>Inventory</a>
+        <a class="nav-link" href="reorder.html"><span class="nav-icon grid-icon" aria-hidden="true"></span>Reorder list</a>
+        <a class="nav-link" href="restock-email.html"><span class="nav-icon mail-icon" aria-hidden="true"></span>Restock email</a>
+        <a class="nav-link" href="workshop.html" aria-current="page"><span class="nav-icon book-icon" aria-hidden="true"></span>Workshop</a>
+      </nav>
+      <div class="sidebar-foot"><span class="shop-location">Atlanta, Georgia</span><strong>Fictional shop demo</strong></div>
+    </header>
+    <main id="main" class="main-shell" tabindex="-1">
+      <p id="local-file-note" class="notice file-note" hidden>Run open-peachtree.cmd or node server.mjs from the project folder so saved inventory follows you between pages.</p>
+      <div class="workspace">
+        <section id="workshop" class="learning" aria-labelledby="workshop-title">
+              <div class="workshop-intro"><img class="workshop-mark" src="public/assets/workshop-mark.png" alt="" width="52" height="52"><div><h1 class="view-title" id="workshop-title" tabindex="-1">Run a shop workshop</h1><p>Pick one task, practice it together, then have the owner repeat it on their own.</p></div></div>
+              <div class="resource-list">
+                <details id="audit"><summary><span>Small business AI audit</span><small>10-minute intake</small></summary>
+                  <form id="audit-form" class="audit-form">
+                    <div><label for="audit-task">Recurring task</label><input id="audit-task" type="text" maxlength="100" placeholder="e.g. Review stock before ordering" required></div>
+                    <div class="audit-measures">
+                      <div><label for="audit-before">Minutes before</label><input id="audit-before" type="number" min="0" max="1440" step="any" required></div>
+                      <div><label for="audit-after">Minutes with help</label><input id="audit-after" type="number" min="0" max="1440" step="any" required></div>
+                      <div><label for="audit-runs">Runs per week</label><input id="audit-runs" type="number" min="1" max="1000" step="1" required></div>
+                    </div>
+                    <div><label for="audit-review">What should the owner verify?</label><textarea id="audit-review" rows="2" maxlength="400" placeholder="e.g. Verify the stock count before placing an order." required></textarea></div>
+                    <div class="audit-actions"><button class="button primary" type="submit">Save comparison</button><button id="audit-export" class="button secondary" type="button" disabled>Download comparison</button></div>
+                    <p id="audit-result" class="notice" role="status" hidden></p>
+                    <p id="audit-error" class="notice danger" role="alert" hidden></p>
+                    <button class="text-button" id="download-audit" type="button">Download blank worksheet ↓</button>
+                  </form>
+                </details>
+                <details><summary><span>Workshop kit</span><small>30-minute session</small></summary><ol><li><strong>5 min.</strong> Pick a task and record the current process.</li><li><strong>10 min.</strong> Import the sample, spot a stockout, and record its delivery.</li><li><strong>10 min.</strong> Draft an email. Verify item, availability, audience and tone.</li><li><strong>5 min.</strong> Ask the owner to repeat using another product and choose a follow-up.</li></ol><button class="text-button" id="download-workshop" type="button">Download facilitator guide ↓</button></details>
+              </div>
+            </section>
+      </div>
+      <footer class="site-footer">Personal portfolio project · Fictional shop and data</footer>
+    </main>
+  </div>
+
+</body>
+</html>
